@@ -1,0 +1,29 @@
+{
+  "name": "easy-rent-bali-chatbot-expo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Easy Rent Bali Expo TypeScript Chatbot with Two-Way MCP Integration (Query MCP A + Modify/Persist MCP B)",
+  "workspaces": [
+    "packages/shared",
+    "servers/mcp-fleet-catalog",
+    "servers/mcp-booking-ledger",
+    "servers/mcp-gateway"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/shared && npm run build --workspace=servers/mcp-fleet-catalog && npm run build --workspace=servers/mcp-booking-ledger && npm run build --workspace=servers/mcp-gateway",
+    "typecheck": "npm run typecheck --workspace=packages/shared && npm run typecheck --workspace=servers/mcp-fleet-catalog && npm run typecheck --workspace=servers/mcp-booking-ledger && npm run typecheck --workspace=servers/mcp-gateway && npm --prefix apps/mobile run typecheck",
+    "test": "npm run test --workspace=servers/mcp-gateway",
+    "dev:gateway": "npm run dev --workspace=servers/mcp-gateway",
+    "dev:mobile": "npm --prefix apps/mobile run start",
+    "dev:web": "npm --prefix apps/mobile run web",
+    "dev": "concurrently -n GATEWAY,EXPO -c cyan,green \"npm run dev:gateway\" \"npm run dev:mobile\"",
+    "start:gateway": "npm run start --workspace=servers/mcp-gateway"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

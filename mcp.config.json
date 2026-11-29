@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "easy-rent-bali-fleet-catalog": {
+      "role": "MCP-A (Query/Read)",
+      "transport": "stdio",
+      "command": "node",
+      "args": ["servers/mcp-fleet-catalog/dist/index.js"],
+      "description": "Queries Bali rental vehicles, hub availability, rates, and rental policies."
+    },
+    "easy-rent-bali-booking-ledger": {
+      "role": "MCP-B (Modify/Persist)",
+      "transport": "stdio",
+      "command": "node",
+      "args": ["servers/mcp-booking-ledger/dist/index.js"],
+      "description": "Creates, modifies, cancels, and persists vehicle bookings and customer notes to local JSON storage."
+    }
+  }
+}
